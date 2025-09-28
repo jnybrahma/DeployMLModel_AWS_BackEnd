@@ -4,8 +4,17 @@ import { readdirSync } from "fs";
 import mongoose from "mongoose";
 import csrf from "csurf";
 import cookieParser from "cookie-parser";
-const morgan = require("morgan");
-require("dotenv").config();
+import morgan from "morgan";
+import * as dotenv from "dotenv";
+import { createRequire } from "module";
+import path from 'path'
+const require = createRequire(import.meta.url);
+
+
+
+dotenv.config();
+//const morgan = require("morgan");
+//require("dotenv").config();
 
 const csrfProtection = csrf({ cookie: true });
 
@@ -30,7 +39,19 @@ app.use(cookieParser());
 app.use(morgan("dev"));
 
 // route
-readdirSync("./routes").map((r) => app.use("/api", require(`./routes/${r}`)));
+//readdirSync("./routes").map((r) => app.use("/api", require(`./routes/${r}`)));
+//readdirSync("./routes").map((r) => {
+  //const route = require(`./routes/${r}`);
+  //app.use("/api", route);
+//});
+
+readdirSync('./routes')
+  .filter((file) => file.endsWith('.js'))
+  .forEach(async (file) => {
+    //const route = await import(path.join(__dirname, 'routes', file));
+    app.use('/api', route);
+  });
+
 // csrf
 app.use(csrfProtection);
 
@@ -42,3 +63,5 @@ app.get("/api/csrf-token", (req, res) => {
 const port = process.env.PORT || 8000;
 
 app.listen(port, () => console.log(`Server is running on port ${port}`));
+
+export default app;

@@ -1,9 +1,10 @@
 import express from "express";
 
+
 const router = express.Router();
 
 // middleware
-import { requireSignin } from "../middlewares";
+import { requireSignin } from "../middlewares/index.js";
 
 // controllers
 import {
@@ -11,10 +12,10 @@ import {
   login,
   logout,
   currentUser,
-} from "../controllers/auth";
+} from "../controllers/auth.js";
 import {
   predictImage,
-} from "../controllers/predict";
+} from "../controllers/predict.js";
 
 router.post("/register", register);
 router.post("/login", login);
@@ -23,4 +24,5 @@ router.get("/current-user", requireSignin, currentUser);
 router.post("/predict", requireSignin,predictImage)
 
 
-module.exports = router;
+//module.exports = router;
+export default router;
