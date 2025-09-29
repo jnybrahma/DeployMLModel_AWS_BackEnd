@@ -1,5 +1,7 @@
 import expressJwt from "express-jwt";
 import User from "../models/user.js";
+import dotenv from "dotenv";
+dotenv.config();
 
 export const requireSignin = expressJwt({
   getToken: (req, res) => req.cookies.token,

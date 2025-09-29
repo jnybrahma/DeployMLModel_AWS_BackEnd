@@ -13,10 +13,10 @@ export const predictImage = async (req, res) => {
     //Buffer objects are used to represent a fixed-length sequence of bytes
     let buffer = Buffer.from(b64string, 'base64');
 
-
+// Add AWS API Gateway API Endpoint url below; 
  const requestToAWS=axios({
    method: 'post',
-   url: ' https://i4s4lnf9bb.execute-api.eu-central-1.amazonaws.com/allowed_ip/predict-pneumonia',
+   url: 'https://xt36mfk8vd.execute-api.ap-southeast-2.amazonaws.com/production/predict-pneumonia',
    headers: {
      'Content-type': 'application/x-image'
    },
